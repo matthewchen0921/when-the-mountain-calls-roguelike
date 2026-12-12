@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — the ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #10141d; color: #e8e2d2;
+    font-family: ui-monospace, Menlo, Consolas, monospace; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 7px 16px 2px; }
+  header h1 { font-size: 22px; margin: 0; color: #ffd84a; letter-spacing: 1px; }
+  header .sub { color: #aeb9cc; font-size: 14px; }
+  main { display: flex; gap: 12px; padding: 6px 16px; align-items: flex-start; }
+  #map { width: 858px; height: 468px; border: 2px solid #3a4358; border-radius: 6px;
+    background: #141922; flex: none; }
+  aside { width: 356px; font-size: 13.5px; line-height: 1.38; }
+  aside .box { background: #1a2030; border: 1px solid #3a4358; border-radius: 6px;
+    padding: 6px 10px; margin-bottom: 6px; }
+  #region { color: #ffd84a; font-weight: bold; font-size: 16px; }
+  #hp { color: #8affc0; font-weight: bold; }
+  #quest { color: #ffb37a; font-weight: bold; }
+  #clue { color: #b9d8ff; }
+  #choice { background: #3d1f24; border: 1px solid #ff5040; color: #ffd9d2;
+    border-radius: 6px; padding: 8px 11px; margin-bottom: 8px; display: none; }
+  #choice span { color: #ffb3a8; }
+  #banner { color: #ff9a7a; font-weight: bold; padding: 2px 16px; min-height: 20px; }
+  #log { padding: 2px 16px; color: #cfd6e4; font-size: 14px; min-height: 62px; }
+  #log div:last-child { color: #ffffff; font-weight: bold; }
+  footer { padding: 2px 16px 8px; color: #93a1ba; font-size: 12.5px; line-height: 1.45; }
+  footer b { color: #e8e2d2; }
+  #overlay { position: fixed; inset: 0; background: rgba(8,10,16,0.78);
+    display: none; align-items: center; justify-content: center; }
+  #overlay .card { max-width: 760px; background: #1a2030; border: 2px solid #ffd84a;
+    border-radius: 10px; padding: 26px 34px; font-size: 17px; line-height: 1.6; }
+  #overlay h2 { color: #ffd84a; margin-top: 0; font-size: 30px; }
+  #overlay .big { font-size: 19px; color: #ffffff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>^ WHEN THE MOUNTAIN CALLS ^</h1>
+  <div class="sub">an ASCII roguelike · nine regions · one @ · one quest · permadeath</div>
+</header>
+<div id="banner"></div>
+<main>
+  <canvas id="map" width="858" height="468"
+    aria-label="ASCII map of a seeded mountain pass of nine regions"></canvas>
+  <aside>
+    <div class="box">
+      <div id="seed"></div>
+      <div id="region"></div>
+      <div id="regionNote"></div>
+      <div id="hp"></div>
+      <div id="carrying"></div>
+    </div>
+    <div class="box">
+      <div id="quest"></div>
+      <div id="clue"></div>
+    </div>
+    <div id="choice"></div>
+    <div class="box"><div id="gear"></div></div>
+    <div class="box">
+      <b>Legend:</b> @ you · g goat · w wolf · r rat · s shade · t troll · W beast ·
+      T pine cover · % scree · * ice · ~ tarn · v chasm · m mist · = pass ·
+      &gt; home · $ relic · B bell · A altar · ! intent
+    </div>
+  </aside>
+</main>
+<div id="log" role="status" aria-live="polite"></div>
+<footer>
+  <b>Keys:</b> arrows / WASD / hjkl move &amp; bump-attack · <b>x</b>+dir shove onto bad ground ·
+  <b>f</b> throw stone (breaks an aim) · <b>q</b> use gear (lantern flare / silver bell) ·
+  <b>Shift+H</b> drink tonic · <b>.</b> wait · <b>?</b> help · <b>R</b> retry seed · <b>N</b> new seed ·
+  click a neighbouring tile to step or strike that way.
+  Enemies declare intent (<b>!</b>) a turn early — every ordinary encounter is a choice.
+  Death ends the run. &nbsp;|&nbsp; Art: pure ASCII glyphs drawn in code; no external art
+  packs, no libraries — an original game. Seed in the URL (?seed=falcon-7) shares a mountain.
+</footer>
+<div id="overlay"><div class="card" id="overlayCard"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
